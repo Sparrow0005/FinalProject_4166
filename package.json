@@ -9,9 +9,6 @@
   "scripts": {
   "dev": "node --env-file=.env --watch src/server.js",
   "start": "node src/server.js",
-  "db:generate": "prisma generate",
-  "db:migrate": "prisma migrate dev",
-  "db:deploy": "prisma migrate deploy",
   "seed": "node prisma/seed.js"
 },
   "devDependencies": {
