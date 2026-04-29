@@ -7,6 +7,9 @@ info:
 
 servers:
   - url: http://localhost:3000
+  - description: Local Dev
+  - url: postgresql://finalproject:PFiAQhzW6KDv71u4O58dRHqtgg9cWtQF@dpg-d7ol6inavr4c73ca6920-a/finalproject_k424
+  - description: Production Branch
 
 security:
   - bearerAuth: []
