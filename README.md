@@ -1,3 +1,3 @@
-# Final Project Template
+# Final Project: Messaging System API
 
-This repository provides the **folder structure** for your team’s final project. All implementation is left to students.
+Backend CRUD operations including validation for a Messaging System with sources for Messages (Individual), Groups (Public and Private), and DMs (Between two people)
