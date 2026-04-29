@@ -1,0 +1,393 @@
+openapi: 3.0.3
+info:
+  title: Messaging System API
+  version: 1.0.0
+  description: |
+    Final Project Swagger UI
+
+servers:
+  - url: http://localhost:3000
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Auth
+  - name: Groups
+  - name: DMs
+  - name: Messages
+
+paths:
+  /api/auth/signup:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              username: newuser100
+              email: newuser100@example.com
+              password: newpassword100
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '409':
+          description: Conflict
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              email: newuser100@example.com
+              password: newpassword100
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+
+  /api/groups:
+    post:
+      tags: [Groups]
+      summary: Create group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: New Group
+              description: New Group description
+              visibility: PRIVATE
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+
+    get:
+      tags: [Groups]
+      summary: Get groups
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Unauthorized
+
+  /api/groups/{id}:
+    get:
+      tags: [Groups]
+      summary: Get group
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    put:
+      tags: [Groups]
+      summary: Update group
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Updated Group
+              description: Updated Group description
+              visibility: PUBLIC
+      responses:
+        '200':
+          description: Updated
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    delete:
+      tags: [Groups]
+      summary: Delete group
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Deleted with no content
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+  /api/dms:
+    post:
+      tags: [DMs]
+      summary: Create DM
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              targetUserId: 2
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
+        '409':
+          description: Conflict
+
+    get:
+      tags: [DMs]
+      summary: Get DMs
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Unauthorized
+
+  /api/dms/{id}:
+    get:
+      tags: [DMs]
+      summary: Get DM
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    put:
+      tags: [DMs]
+      summary: Update DM
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Updated
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    delete:
+      tags: [DMs]
+      summary: Delete DM
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Deleted with no content
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+  /api/messages:
+    post:
+      tags: [Messages]
+      summary: Create message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            examples:
+              group:
+                value:
+                  content: Message from user
+                  groupId: 1
+              dm:
+                value:
+                  content: DM from user
+                  threadId: 1
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    get:
+      tags: [Messages]
+      summary: Get messages
+      parameters:
+        - in: query
+          name: groupId
+          schema:
+            type: integer
+            example: 1
+        - in: query
+          name: threadId
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+
+  /api/messages/{id}:
+    get:
+      tags: [Messages]
+      summary: Get message
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: Success
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    put:
+      tags: [Messages]
+      summary: Update message
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        content:
+          application/json:
+            example:
+              content: Updated message
+      responses:
+        '200':
+          description: Updated
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+    delete:
+      tags: [Messages]
+      summary: Delete message
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '204':
+          description: Deleted with no content
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
